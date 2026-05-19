@@ -1,13 +1,16 @@
-import React from 'react';
-import NewsList from './components/NewsList';
+import React, { useState } from 'react';
 import Categories from './components/Categories';
+import NewsList from './components/NewsList';
 
-const App = () => {
-  return (
-    <>
-      <Categories />
-      <NewsList />
-    </>
-  ) 
+function App() {
+    const [category, setCategory] = useState('all');
+
+    return (
+        <>
+            <Categories category={category} onSelect={setCategory} />
+            <NewsList category={category} />
+        </>
+    );
 }
+
 export default App;
